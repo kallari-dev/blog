@@ -292,3 +292,6 @@ a.badge:hover { color: var(--text); border-color: var(--violet); }
   background: radial-gradient(circle, rgba(10, 10, 10, 0.45) 0.8px, transparent 1.2px) 0 0 / 4px 4px;
   pointer-events: none;
 }
+/* post and project covers keep their colours: no greyscale, no dot screen */
+.art.is-cover img { filter: none; }
+.art.is-cover::after { content: none; }

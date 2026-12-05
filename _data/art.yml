@@ -15,9 +15,10 @@ portfolio_banner:
   height: 500
   alt: ""
 
-# Social preview (1200x630 PNG or JPG). When filled, also set `image:` in _config.yml.
+# Social preview (1200x630 PNG or JPG): used by link previews on pages without a cover.
+# Leave `image:` out of _config.yml, or it replaces the covers too.
 og:
-  src:
+  src: /assets/art/og-default.png
   width: 1200
   height: 630
   alt: ""

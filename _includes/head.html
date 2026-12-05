@@ -4,7 +4,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="theme-color" content="#0a0a0a">
-{% seo %}
+{% comment %} Social preview image: the page's `image`, else its `cover`, else the og slot in _data/art.yml. jekyll-seo-tag only reads `image`, so the cover is added here and the card switched to the large layout. {% endcomment %}
+{%- assign og_file = page.cover | default: site.data.art.og.src -%}
+{%- capture seo_tags %}{% seo %}{% endcapture -%}
+{%- if og_file and page.image == nil and site.image == nil -%}
+{%- assign og_name = og_file | remove: '[[' | remove: ']]' | split: '|' | first | split: '/' | last | strip -%}
+{%- capture og_src %}{% include image-src.html name=og_name %}{% endcapture -%}
+{%- assign og_url = og_src | strip | absolute_url -%}
+{%- capture og_tags %}<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="{{ og_url }}" />
+<meta property="twitter:image" content="{{ og_url }}" />{% endcapture -%}
+{{ seo_tags | replace: '<meta name="twitter:card" content="summary" />', og_tags }}
+{%- else -%}
+{{ seo_tags }}
+{%- endif %}
 <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url }}" title="{{ site.title | escape }}">
 <link rel="icon" href="{{ '/assets/art/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/departure-mono.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
