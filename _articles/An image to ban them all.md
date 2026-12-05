@@ -2,7 +2,7 @@
 title: An image to ban them all
 description: Anatomy of a real world DOS through business vulnerabilities concatenation.
 date: 2026-12-05
-category: pentesting
+category: writeup
 tags:
   - web
   - writeup

@@ -1,4 +1,4 @@
-{% assign p = include.post %}{% assign cat = site.data.categories[p.category] %}{% assign words = p.content | number_of_words %}{% assign minutes = words | divided_by: 200 | at_least: 1 %}{% if cat %}{% assign icon = p.category %}{% else %}{% assign icon = 'extra' %}{% endif %}
+{% assign p = include.post %}{% assign cat = site.data.categories[p.category] %}{% assign words = p.content | number_of_words %}{% assign minutes = words | divided_by: 200 | at_least: 1 %}{% if cat %}{% assign icon = p.category %}{% else %}{% assign icon = 'extra' %}{% endif %}{% assign thumb = p.cover | default: site.data.art.og.src | remove: '[[' | remove: ']]' | split: '|' | first | split: '/' | last | strip %}
 <li class="post-card" data-category="{{ p.category }}" data-tags="{{ p.tags | join: ',' | downcase }}" data-title="{{ p.title | downcase | escape }}">
   <a href="{{ p.url | relative_url }}">
     <span class="px" aria-hidden="true">{% include icons/{{ icon }}.svg %}</span>
@@ -7,6 +7,7 @@
     {% if p.description %}<p>{{ p.description }}</p>{% endif %}
     {% if p.sample %}<span class="badges"><span class="badge sample">Sample entry</span></span>{% endif %}
     {% if p.tags.size > 0 %}<span class="label tags">{% for tag in p.tags limit: 4 %}<span>#{{ tag }}</span>{% endfor %}</span>{% endif %}
+    {% if thumb and thumb != "" %}<span class="thumb" aria-hidden="true"><img src="{% include image-src.html name=thumb %}" alt="" loading="lazy" decoding="async"></span>{% endif %}
     <span class="px arrow" aria-hidden="true">{% include icons/arrow.svg %}</span>
   </a>
 </li>
