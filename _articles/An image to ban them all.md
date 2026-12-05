@@ -91,10 +91,6 @@ We can formalize the findings as follows:
 | Path traversal in metadata specification | Medium   | CWE-22: Improper Limitation of a Pathname to a Restricted Directory |
 | Authenticated CSRF                       | High     | CWE-352: Cross-Site Request Forgery                                 |
 
-| Title                                    | Severity | CWE                                                                 |
-| ---------------------------------------- | -------- | ------------------------------------------------------------------- |
-| Path traversal in metadata specification | Medium   | CWE-22: Improper Limitation of a Pathname to a Restricted Directory |
-| Authenticated CSRF                       | High     | CWE-352: Cross-Site Request Forgery                                 |
 ## Conclusion
 
 Sometimes presenting a specific set of vulnerabilities via a specific outcome demonstration can be an effective communication mechanism, especially for executive readers. Checking the actual implementation of an exploit and the immediate consequences it has on a common functionality can be interiorized in a better way than reading all the single vulnerabilities alone.
